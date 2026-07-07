@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wallet - Depositar</title>
+    <p class="text-center text-muted">
+        Ingrese el monto que desea depositar en su cuenta
+    </p>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <style>
+        body {
+            background: linear-gradient(to right, #74ebd5, #ACB6E5);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 60 auto;
+            background: white;
+            padding: 25px;
+            border-radius:12px;
+            box-shadow:0 0 15px rgba(0,0,0,.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+    <h2 class="text-center mb-4">
+        Depositar dinero</h2>
+
+    <div class="form-group">
+        <label for="depositAmount">Monto a depositar:</label>
+        <input type="number" class="form-control" id="depositAmount" placeholder="Ingrese el monto">
+        
+        <button class="btn btn-success btn-block mt-3" 
+        onclick="depositar();">
+        Realizar depósito
+        </button>
+
+        <a href="menu.html" class="btn btn-secondary btn-block mt-2">Volver al Menú Principal
+
+        </a>
+    </div>
+
+    <script>
+        function depositar() {
+            let monto = Number(document.getElementById("depositAmount").value);
+
+            let balance = Number(localStorage.getItem("balance"));
+
+            localStorage.setItem("balance", balance + monto);
+
+            alert("Depósito realizado correctamente.");
+
+            window.location.href = "menu.html";
+        }
+    </script>
+</body>
+</html>
+
+

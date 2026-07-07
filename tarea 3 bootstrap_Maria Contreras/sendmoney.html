@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Wallet - Enviar Dinero</title>
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+
+    <style>
+
+        body{
+            background: linear-gradient(to right,#74ebd5,#ACB6E5);
+        }
+
+        .container{
+            max-width: 450px;
+            margin-top: 60px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0px 0px 15px rgba(0,0,0,.2);
+        }
+
+        h2{
+            text-align:center;
+            color:#0d6efd;
+        }
+
+        h4{
+            text-align:center;
+            margin-top:20px;
+            color:#198754;
+        }
+
+        p{
+            text-align:center;
+            color:gray;
+        }
+
+        .btn{
+            width:100%;
+            margin-top:10px;
+        }
+
+        .list-group-item{
+            margin-bottom:8px;
+        }
+
+        .contact-name{
+            font-weight:bold;
+            color:#0d6efd;
+            display:block;
+        }
+
+        .contact-details{
+            font-size:14px;
+            color:gray;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Enviar Dinero</h2>
+
+    <p>Seleccione un contacto para realizar una transferencia.</p>
+
+    <hr>
+
+    <form>
+
+        <div class="form-group">
+
+            <label>Buscar contacto</label>
+
+            <input
+                type="text"
+                class="form-control"
+                placeholder="Ingrese un nombre">
+
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Agregar nuevo contacto
+        </button>
+
+        <h4>Lista de Contactos</h4>
+
+        <ul class="list-group mt-3">
+
+            <li class="list-group-item">
+
+                <span class="contact-name">John Doe</span>
+
+                <span class="contact-details">
+                    CBU: 123456789 <br>
+                    Alias: john.doe <br>
+                    Banco: ABC Bank
+                </span>
+
+            </li>
+
+            <li class="list-group-item">
+
+                <span class="contact-name">Jane Smith</span>
+
+                <span class="contact-details">
+                    CBU: 987654321 <br>
+                    Alias: jane.smith <br>
+                    Banco: XYZ Bank
+                </span>
+
+            </li>
+
+        </ul>
+
+        <button type="submit" class="btn btn-primary">
+            Enviar Dinero
+        </button>
+
+    </form>
+
+    <a href="menu.html" class="btn btn-secondary">
+        Volver al Menú Principal
+    </a>
+
+</div>
+
+</body>
+</html>

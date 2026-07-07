@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wallet - Enviar Dinero</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <style>
+        body {
+            background: linear-gradient(to right, #74ebd5, #ACB6E5);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 60 auto;
+            background: white;
+            padding: 25px;
+            border-radius:12px;
+            box-shadow:0 0 15px rgba(0,0,0,.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2 class="text-center mb-4">
+            Enviar Dinero
+        </h2>
+
+        <div class="form-group">
+            <label for="searchContact">Buscar en la agenda de transferencias:</label>
+            <input type="text" class="form-control" id="searchContact" placeholder="Buscar Contacto">
+        </div>
+        
+        <button class="btn btn-success btn-block mb-4" 
+        data-toggle="modal" data-target="#modalContacto">
+        Agregar nuevo contacto
+        </button>
+        
+        <hr>
+        <h4 class="text-center text-primary">
+            Agenda de Contactos
+        </h4>
+        <hr>
+
+
+        <ul id="contactList" class="list-group">
+            <li class="list-group-item">
+                <input type="radio" name="contacto">
+                <div class="contact-info">
+                    <span class="contact-name">John Doe</span>
+                    <span class="contact-details">CBU: 123456789, Alias: john.doe, Banco: ABC Bank</span>
+                </div>
+            </li>
+            <li class="list-group-item">
+                <input type="radio" name="contacto">
+                <div class="contact-info">
+                    <span class="contact-name">Jane Smith</span>
+                    <span class="contact-details">CBU: 987654321, Alias: jane.smith, Banco: XYZ Bank</span>
+                </div>
+            </li>
+        </ul>
+        
+        <button class="btn btn-primary" onclick="enviarDinero();">Enviar dinero</button>
+
+        <a href="menu.html" class="btn btn-secondary">Volver al Menú Principal</a>
+
+        <div class="modal fade" id="modalContacto">
+            <div class="modal-dialog">
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title">Nuevo Contacto</h5>
+                        <button class="close" data-dismiss="modal">
+                            <span>&times;</span>
+                        </button>
+                    </div>
+
+                    <div class="modal-body">
+
+                        <input type="text" id="nombre" class="form-control mb-2" placeholder="Ingrese el nombre">
+                        <input type="text" id="cbu" class="form-control mb-2" placeholder="Ingrese el CBU">
+                        <input type="text" id="alias" class="form-control mb-2" placeholder="Ingrese el alias">
+                        <input type="text" id="banco" class="form-control mb-2" placeholder="Ingrese el banco">
+
+                    </div>
+
+                    <div class="modal-footer">
+                        <button class="btn btn-primary" onclick="agregarContacto();">Guardar</button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <script>
+            function agregarContacto() {
+                let nombre = document.getElementById("nombre").value;
+                let cbu = document.getElementById("cbu").value;
+                let alias = document.getElementById("alias").value;
+                let banco = document.getElementById("banco").value;
+
+                let lista = document.getElementById("contactList");
+
+                lista.innerHTML += `<li class="list-group-item">
+                                        <input type="radio" name="contacto">
+                                        <div class="contact-info">
+                                            <span class="contact-name">${nombre}</span>
+                                            <span class="contact-details">CBU: ${cbu}, Alias: ${alias}, Banco: ${banco}</span>
+                                        </div>
+                                    </li>`;
+                alert("Contacto agregado correctamente");
+                
+                document.getElementById("nombre").value = "";
+                document.getElementById("cbu").value = "";
+                document.getElementById("alias").value = "";
+                document.getElementById("banco").value = "";
+
+                $('#modalContacto').modal('hide');
+            }
+            
+            function enviarDinero() {
+                let contactoSeleccionado = document.querySelector('input[name="contacto"]:checked');
+
+                if (contactoSeleccionado == null) {
+                    alert("Para continuar seleccione un contacto");
+
+                    return;
+                }
+
+                let monto = Number(prompt("Ingrese el monto a transferir"));
+
+                let balance = Number(localStorage.getItem("balance")); 
+
+                if (monto > balance) {
+                    alert("Saldo insuficiente");
+
+                    return;
+                }
+
+                if (confirm("¿Está seguro de realizar la transferencia?")) {
+
+                    balance = balance - monto;
+
+                    localStorage.setItem("balance", balance);
+
+                    alert("Transferencia realizada con éxito");
+                }
+            }
+
+        </script>
+
+        <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+    </div>
+</body>
+</html>
